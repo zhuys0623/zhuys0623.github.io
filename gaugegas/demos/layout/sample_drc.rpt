@@ -1,0 +1,699 @@
+================================================================================
+ CALIBRE nmDRC RESULTS REPORT  (simplified text profile)
+================================================================================
+ DESIGN        : gauge_top
+ RULE DECK     : S35BCD_DRC_v1.8.rule
+ RUN DATE      : 2026-10-18 21:34:07
+ LAYOUT        : work/gauge_top.gds
+ TOP CELL      : gauge_top
+ EXECUTIVE     : calibre -drc -hier -turbo 8 -64 calibre_drc.runset
+
+                          RULECHECK RESULTS
+--------------------------------------------------------------------------------
+ RULECHECK  M1.SPACE.1                      TOTAL Result Count =  34
+ RULECHECK  M1.DENSITY.1                    TOTAL Result Count =  12
+ RULECHECK  VIA1.ENCLOSURE.1                TOTAL Result Count =  11
+ RULECHECK  CONTACT.SIZE.1                  TOTAL Result Count =   9
+ RULECHECK  M1.WIDTH.1                      TOTAL Result Count =   8
+ RULECHECK  VIA2.ENCLOSURE.1                TOTAL Result Count =   7
+ RULECHECK  POLY.SPACE.1                    TOTAL Result Count =   6
+ RULECHECK  OD.SPACE.1                      TOTAL Result Count =   5
+ RULECHECK  NW.SPACE.1                      TOTAL Result Count =   3
+ RULECHECK  ANT.M1.1                        TOTAL Result Count =   1
+ ------------------------------------------------------------------------------
+ TOTAL RESULT COUNT = 96
+
+                          DETAILED RESULTS
+--------------------------------------------------------------------------------
+RESULT 001
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1280.823 1920.482
+  BBOX  : 1280.823 1920.482 1281.183 1920.842
+  LAYER : M1
+
+RESULT 002
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1273.847 1981.444
+  BBOX  : 1273.847 1981.444 1274.147 1981.864
+  LAYER : M1
+
+RESULT 003
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1248.214 1952.142
+  BBOX  : 1248.214 1952.142 1248.514 1952.542
+  LAYER : M1
+
+RESULT 004
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1212.633 1922.314
+  BBOX  : 1212.633 1922.314 1212.993 1922.714
+  LAYER : M1
+
+RESULT 005
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1207.153 1927.083
+  BBOX  : 1207.153 1927.083 1207.453 1927.483
+  LAYER : M1
+
+RESULT 006
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1254.970 1980.276
+  BBOX  : 1254.970 1980.276 1255.330 1980.676
+  LAYER : M1
+
+RESULT 007
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1219.084 1951.650
+  BBOX  : 1219.084 1951.650 1219.404 1952.070
+  LAYER : M1
+
+RESULT 008
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1286.883 1924.041
+  BBOX  : 1286.883 1924.041 1287.203 1924.461
+  LAYER : M1
+
+RESULT 009
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1275.384 1984.580
+  BBOX  : 1275.384 1984.580 1275.704 1984.940
+  LAYER : M1
+
+RESULT 010
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1212.205 1956.155
+  BBOX  : 1212.205 1956.155 1212.545 1956.555
+  LAYER : M1
+
+RESULT 011
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1287.363 1957.835
+  BBOX  : 1287.363 1957.835 1287.683 1958.215
+  LAYER : M1
+
+RESULT 012
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1277.316 1982.565
+  BBOX  : 1277.316 1982.565 1277.656 1982.965
+  LAYER : M1
+
+RESULT 013
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1248.125 1983.004
+  BBOX  : 1248.125 1983.004 1248.445 1983.384
+  LAYER : M1
+
+RESULT 014
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1210.872 1985.311
+  BBOX  : 1210.872 1985.311 1211.192 1985.731
+  LAYER : M1
+
+RESULT 015
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3146.637 877.558
+  BBOX  : 3146.637 877.558 3146.937 877.918
+  LAYER : M1
+
+RESULT 016
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3153.186 865.386
+  BBOX  : 3153.186 865.386 3153.486 865.786
+  LAYER : M1
+
+RESULT 017
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3174.272 859.549
+  BBOX  : 3174.272 859.549 3174.632 859.929
+  LAYER : M1
+
+RESULT 018
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3186.889 854.265
+  BBOX  : 3186.889 854.265 3187.209 854.665
+  LAYER : M1
+
+RESULT 019
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3104.963 852.388
+  BBOX  : 3104.963 852.388 3105.303 852.768
+  LAYER : M1
+
+RESULT 020
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3167.574 885.010
+  BBOX  : 3167.574 885.010 3167.894 885.410
+  LAYER : M1
+
+RESULT 021
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2360.953 2857.328
+  BBOX  : 2360.953 2857.328 2361.313 2857.688
+  LAYER : M1
+
+RESULT 022
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2417.177 2894.291
+  BBOX  : 2417.177 2894.291 2417.497 2894.711
+  LAYER : M1
+
+RESULT 023
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2373.008 2942.837
+  BBOX  : 2373.008 2942.837 2373.328 2943.237
+  LAYER : M1
+
+RESULT 024
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2395.567 2899.150
+  BBOX  : 2395.567 2899.150 2395.907 2899.550
+  LAYER : M1
+
+RESULT 025
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2431.917 2891.621
+  BBOX  : 2431.917 2891.621 2432.217 2891.981
+  LAYER : M1
+
+RESULT 026
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 820.179 670.888
+  BBOX  : 820.179 670.888 820.539 671.288
+  LAYER : M1
+
+RESULT 027
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 889.163 654.634
+  BBOX  : 889.163 654.634 889.463 654.994
+  LAYER : M1
+
+RESULT 028
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 877.993 620.172
+  BBOX  : 877.993 620.172 878.313 620.552
+  LAYER : M1
+
+RESULT 029
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 892.610 614.307
+  BBOX  : 892.610 614.307 892.970 614.667
+  LAYER : M1
+
+RESULT 030
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/seal_ring
+  COORD : 3562.859 2489.218
+  BBOX  : 3562.859 2489.218 3563.179 2489.598
+  LAYER : M1
+
+RESULT 031
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/seal_ring
+  COORD : 3570.481 2534.292
+  BBOX  : 3570.481 2534.292 3570.781 2534.652
+  LAYER : M1
+
+RESULT 032
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/seal_ring
+  COORD : 3586.432 2516.724
+  BBOX  : 3586.432 2516.724 3586.732 2517.084
+  LAYER : M1
+
+RESULT 033
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 512.340 418.710
+  BBOX  : 512.340 418.710 512.700 419.130
+  LAYER : M1
+
+RESULT 034
+  RULE  : M1.SPACE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 688.120 1204.550
+  BBOX  : 688.120 1204.550 688.460 1204.950
+  LAYER : M1
+
+RESULT 035
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2370.770 2862.651
+  BBOX  : 2370.770 2862.651 2371.070 2863.011
+  LAYER : M1
+
+RESULT 036
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2406.189 2909.221
+  BBOX  : 2406.189 2909.221 2406.549 2909.601
+  LAYER : M1
+
+RESULT 037
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2373.319 2865.853
+  BBOX  : 2373.319 2865.853 2373.639 2866.273
+  LAYER : M1
+
+RESULT 038
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2398.555 2859.351
+  BBOX  : 2398.555 2859.351 2398.895 2859.771
+  LAYER : M1
+
+RESULT 039
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2440.735 2885.030
+  BBOX  : 2440.735 2885.030 2441.055 2885.450
+  LAYER : M1
+
+RESULT 040
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/seal_ring
+  COORD : 3615.231 2489.731
+  BBOX  : 3615.231 2489.731 3615.571 2490.091
+  LAYER : M1
+
+RESULT 041
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/seal_ring
+  COORD : 3588.754 2536.941
+  BBOX  : 3588.754 2536.941 3589.054 2537.321
+  LAYER : M1
+
+RESULT 042
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/seal_ring
+  COORD : 3606.899 2493.013
+  BBOX  : 3606.899 2493.013 3607.239 2493.433
+  LAYER : M1
+
+RESULT 043
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/seal_ring
+  COORD : 3626.443 2475.614
+  BBOX  : 3626.443 2475.614 3626.763 2475.994
+  LAYER : M1
+
+RESULT 044
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1236.969 1979.103
+  BBOX  : 1236.969 1979.103 1237.329 1979.483
+  LAYER : M1
+
+RESULT 045
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 947.630 2511.080
+  BBOX  : 947.630 2511.080 947.970 2511.480
+  LAYER : M1
+
+RESULT 046
+  RULE  : M1.DENSITY.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 1103.470 883.290
+  BBOX  : 1103.470 883.290 1103.830 883.710
+  LAYER : M1
+
+RESULT 047
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1231.462 1903.996
+  BBOX  : 1231.462 1903.996 1231.822 1904.416
+  LAYER : VIA1
+
+RESULT 048
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1285.598 1905.883
+  BBOX  : 1285.598 1905.883 1285.958 1906.303
+  LAYER : VIA1
+
+RESULT 049
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1285.256 1952.970
+  BBOX  : 1285.256 1952.970 1285.616 1953.330
+  LAYER : VIA1
+
+RESULT 050
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1268.843 1989.540
+  BBOX  : 1268.843 1989.540 1269.143 1989.960
+  LAYER : VIA1
+
+RESULT 051
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1293.458 1906.152
+  BBOX  : 1293.458 1906.152 1293.818 1906.572
+  LAYER : VIA1
+
+RESULT 052
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3172.927 838.443
+  BBOX  : 3172.927 838.443 3173.227 838.823
+  LAYER : VIA1
+
+RESULT 053
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3171.125 836.768
+  BBOX  : 3171.125 836.768 3171.485 837.188
+  LAYER : VIA1
+
+RESULT 054
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3177.252 874.910
+  BBOX  : 3177.252 874.910 3177.612 875.310
+  LAYER : VIA1
+
+RESULT 055
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2361.829 2893.060
+  BBOX  : 2361.829 2893.060 2362.129 2893.440
+  LAYER : VIA1
+
+RESULT 056
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2366.248 2861.459
+  BBOX  : 2366.248 2861.459 2366.588 2861.839
+  LAYER : VIA1
+
+RESULT 057
+  RULE  : VIA1.ENCLOSURE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 1422.580 1580.640
+  BBOX  : 1422.580 1580.640 1422.940 1581.000
+  LAYER : VIA1
+
+RESULT 058
+  RULE  : CONTACT.SIZE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3120.641 817.428
+  BBOX  : 3120.641 817.428 3120.961 817.848
+  LAYER : CONT
+
+RESULT 059
+  RULE  : CONTACT.SIZE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3191.699 883.354
+  BBOX  : 3191.699 883.354 3191.999 883.754
+  LAYER : CONT
+
+RESULT 060
+  RULE  : CONTACT.SIZE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3177.265 883.659
+  BBOX  : 3177.265 883.659 3177.565 884.079
+  LAYER : CONT
+
+RESULT 061
+  RULE  : CONTACT.SIZE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3106.469 867.914
+  BBOX  : 3106.469 867.914 3106.829 868.294
+  LAYER : CONT
+
+RESULT 062
+  RULE  : CONTACT.SIZE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 817.204 658.720
+  BBOX  : 817.204 658.720 817.544 659.080
+  LAYER : CONT
+
+RESULT 063
+  RULE  : CONTACT.SIZE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 858.125 658.937
+  BBOX  : 858.125 658.937 858.425 659.337
+  LAYER : CONT
+
+RESULT 064
+  RULE  : CONTACT.SIZE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 1688.910 2904.170
+  BBOX  : 1688.910 2904.170 1689.270 2904.570
+  LAYER : CONT
+
+RESULT 065
+  RULE  : CONTACT.SIZE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 1974.050 733.420
+  BBOX  : 1974.050 733.420 1974.410 733.800
+  LAYER : CONT
+
+RESULT 066
+  RULE  : CONTACT.SIZE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 2055.360 2218.900
+  BBOX  : 2055.360 2218.900 2055.680 2219.260
+  LAYER : CONT
+
+RESULT 067
+  RULE  : M1.WIDTH.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2377.724 2883.414
+  BBOX  : 2377.724 2883.414 2378.044 2883.794
+  LAYER : M1
+
+RESULT 068
+  RULE  : M1.WIDTH.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2403.174 2905.100
+  BBOX  : 2403.174 2905.100 2403.494 2905.500
+  LAYER : M1
+
+RESULT 069
+  RULE  : M1.WIDTH.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2420.954 2857.184
+  BBOX  : 2420.954 2857.184 2421.294 2857.564
+  LAYER : M1
+
+RESULT 070
+  RULE  : M1.WIDTH.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1218.207 1964.796
+  BBOX  : 1218.207 1964.796 1218.547 1965.196
+  LAYER : M1
+
+RESULT 071
+  RULE  : M1.WIDTH.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1231.123 1973.795
+  BBOX  : 1231.123 1973.795 1231.423 1974.155
+  LAYER : M1
+
+RESULT 072
+  RULE  : M1.WIDTH.1
+  CELL  : gauge_top/seal_ring
+  COORD : 3555.604 2543.730
+  BBOX  : 3555.604 2543.730 3555.924 2544.090
+  LAYER : M1
+
+RESULT 073
+  RULE  : M1.WIDTH.1
+  CELL  : gauge_top/seal_ring
+  COORD : 3581.545 2523.720
+  BBOX  : 3581.545 2523.720 3581.865 2524.120
+  LAYER : M1
+
+RESULT 074
+  RULE  : M1.WIDTH.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 2211.720 1466.350
+  BBOX  : 2211.720 1466.350 2212.040 1466.710
+  LAYER : M1
+
+RESULT 075
+  RULE  : VIA2.ENCLOSURE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1292.987 1965.377
+  BBOX  : 1292.987 1965.377 1293.347 1965.757
+  LAYER : VIA2
+
+RESULT 076
+  RULE  : VIA2.ENCLOSURE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1278.311 1921.272
+  BBOX  : 1278.311 1921.272 1278.611 1921.652
+  LAYER : VIA2
+
+RESULT 077
+  RULE  : VIA2.ENCLOSURE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1213.603 1967.826
+  BBOX  : 1213.603 1967.826 1213.943 1968.226
+  LAYER : VIA2
+
+RESULT 078
+  RULE  : VIA2.ENCLOSURE.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2411.914 2906.054
+  BBOX  : 2411.914 2906.054 2412.214 2906.434
+  LAYER : VIA2
+
+RESULT 079
+  RULE  : VIA2.ENCLOSURE.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2384.814 2888.347
+  BBOX  : 2384.814 2888.347 2385.174 2888.747
+  LAYER : VIA2
+
+RESULT 080
+  RULE  : VIA2.ENCLOSURE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 2489.140 612.880
+  BBOX  : 2489.140 612.880 2489.460 613.280
+  LAYER : VIA2
+
+RESULT 081
+  RULE  : VIA2.ENCLOSURE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 2704.630 1808.020
+  BBOX  : 2704.630 1808.020 2704.930 1808.440
+  LAYER : VIA2
+
+RESULT 082
+  RULE  : POLY.SPACE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 815.791 625.700
+  BBOX  : 815.791 625.700 816.091 626.080
+  LAYER : POLY
+
+RESULT 083
+  RULE  : POLY.SPACE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 830.916 643.285
+  BBOX  : 830.916 643.285 831.256 643.685
+  LAYER : POLY
+
+RESULT 084
+  RULE  : POLY.SPACE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 825.658 651.827
+  BBOX  : 825.658 651.827 826.018 652.227
+  LAYER : POLY
+
+RESULT 085
+  RULE  : POLY.SPACE.1
+  CELL  : gauge_top/afe/adc_core
+  COORD : 1276.910 1922.469
+  BBOX  : 1276.910 1922.469 1277.210 1922.869
+  LAYER : POLY
+
+RESULT 086
+  RULE  : POLY.SPACE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 2891.470 3225.710
+  BBOX  : 2891.470 3225.710 2891.790 3226.110
+  LAYER : POLY
+
+RESULT 087
+  RULE  : POLY.SPACE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 3244.080 3111.560
+  BBOX  : 3244.080 3111.560 3244.400 3111.920
+  LAYER : POLY
+
+RESULT 088
+  RULE  : OD.SPACE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 868.872 649.221
+  BBOX  : 868.872 649.221 869.192 649.621
+  LAYER : OD
+
+RESULT 089
+  RULE  : OD.SPACE.1
+  CELL  : gauge_top/afe/bias
+  COORD : 859.220 607.037
+  BBOX  : 859.220 607.037 859.540 607.457
+  LAYER : OD
+
+RESULT 090
+  RULE  : OD.SPACE.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3105.102 854.739
+  BBOX  : 3105.102 854.739 3105.442 855.099
+  LAYER : OD
+
+RESULT 091
+  RULE  : OD.SPACE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 3411.920 1345.230
+  BBOX  : 3411.920 1345.230 3412.260 1345.590
+  LAYER : OD
+
+RESULT 092
+  RULE  : OD.SPACE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 3788.350 2902.640
+  BBOX  : 3788.350 2902.640 3788.670 2903.020
+  LAYER : OD
+
+RESULT 093
+  RULE  : NW.SPACE.1
+  CELL  : gauge_top/pwr/metal_strap
+  COORD : 2360.012 2912.796
+  BBOX  : 2360.012 2912.796 2360.372 2913.176
+  LAYER : NW
+
+RESULT 094
+  RULE  : NW.SPACE.1
+  CELL  : gauge_top/seal_ring
+  COORD : 3607.528 2519.927
+  BBOX  : 3607.528 2519.927 3607.828 2520.327
+  LAYER : NW
+
+RESULT 095
+  RULE  : NW.SPACE.1
+  CELL  : gauge_top/digital/mcu_top
+  COORD : 3902.710 876.190
+  BBOX  : 3902.710 876.190 3903.010 876.550
+  LAYER : NW
+
+RESULT 096
+  RULE  : ANT.M1.1
+  CELL  : gauge_top/io/pad_ring
+  COORD : 3127.055 891.733
+  BBOX  : 3127.055 891.733 3127.375 892.093
+  LAYER : M1
+

@@ -1,0 +1,19 @@
+test_id,name,category,priority,stage,seed,iterations,timeout_s,cover_goal,targets
+t_smoke_reg_rw,寄存器读写冒烟,smoke,P0,base,4101,200,3,100,cg_i2c_op.wr_byte;cg_i2c_op.rd_byte;cg_addr.ctrl_00_0f;cg_power.mode_normal
+t_i2c_block_burst,I2C 块读写突发,proto,P1,base,4102,2000,20,100,cg_i2c_op.wr_block;cg_i2c_op.rd_block;cg_addr.data_10_2f
+t_i2c_srst_recover,总线 SRST 恢复,proto,P1,base,4103,500,8,100,cg_i2c_op.srst
+t_i2c_timeout_busy,SMBus 超时后释放,proto,P1,base,4104,800,12,100,cg_i2c_op.bus_timeout;cg_pec.pec_bad_retry
+t_pec_error_inject,PEC 错误注入,proto,P1,base,4105,600,10,100,cg_pec.pec_ok;cg_pec.pec_bad_nack
+t_reg_cfg_sweep,配置区寄存器扫描,regs,P2,base,4106,3000,15,100,cg_addr.cfg_30_5f
+t_reg_reserved_ro,保留区只读检查,regs,P1,base,4107,1200,10,100,cg_addr.reserved_60_7f;cg_addr.unmapped_80_ff
+t_soc_discharge_profile,放电 SOC 曲线,soc,P0,base,4201,50000,30,100,cg_soc.init_0pct;cg_soc.discharge;cg_coulomb.pos_current
+t_soc_charge_profile,充电 SOC 曲线,soc,P0,base,4202,50000,30,100,cg_soc.charge;cg_coulomb.neg_current
+t_soc_full_relax,满充静置,soc,P1,base,4203,20000,18,100,cg_soc.full_100pct;cg_cross.rd_while_charge
+t_soc_charge_boundary,充电静置切变点,soc,P1,base,4204,8000,15,100,cg_soc.relax
+t_coulomb_accum,库仑累加器回绕,coulomb,P1,base,4301,30000,25,100,cg_coulomb.zero_deadband;cg_coulomb.accum_wrap
+t_coulomb_neg_current,负电流与符号扩展,coulomb,P1,base,4302,10000,15,100,cg_coulomb.sign_extend;cg_coulomb.cc_offset
+t_irq_alarm_sweep,中断源扫描,irq,P1,base,4401,5000,20,100,cg_irq.src_soc_low;cg_irq.src_ov;cg_irq.src_uv;cg_irq.src_oc;cg_irqpol.active_low
+t_random_stress,随机约束压力,random,P2,base,4501,20000,60,70,cg_irq.src_alert;cg_cross.oc_irq_then_clear;cg_pec.pec_bad_retry
+t_lowpower_sleep_wake,低功耗睡眠唤醒,power,P1,close,4601,6000,20,100,cg_power.mode_sleep;cg_power.wake_event;cg_cross.soc_low_wake
+t_irq_polarity_sel,中断极性配置,irq,P1,close,4602,1500,10,100,cg_irqpol.active_high
+t_cross_cfg_ship,配置后进运输模式,cross,P2,close,4603,4000,18,100,cg_cross.wr_cfg_then_sleep;cg_power.mode_ship

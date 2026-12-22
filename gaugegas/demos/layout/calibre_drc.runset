@@ -1,0 +1,58 @@
+// ============================================================================
+// calibre_drc.runset -- GaugeGas gauge_top DRC runset（SVRF，Calibre nmDRC）
+// 工艺：0.18um BCD（示例）  PDK 规则集：S35BCD_DRC_v1.8.rule
+// 本机未安装 Calibre，本文件未执行；下面是可直接交给 calibre 的 runset 模板。
+// 集合命令（在 demos/layout 目录下执行）：
+//   mkdir -p drc
+//   calibre -drc -hier -turbo 8 -64 calibre_drc.runset | tee drc/calibre_drc.log
+// 说明：
+//   1) 报告格式与 sample_drc.rpt 一致（RULECHECK RESULTS + DETAILED RESULTS + COORD），
+//      因为 DRC SUMMARY REPORT ... ASCII 输出的就是这种"摘要 + 坐标明细"结构。
+//   2) 所有数值都是典型值，最终以工艺厂 PDK 与 DRC manual 为准；不要在不同工艺间复制。
+//   3) RULECHECK 名称（M1.SPACE.1 等）由 PDK deck 定义，本文件只做筛选与增量检查，
+//      不要在项目 runset 里重新发明规则名，否则报告无法和 PDK 版本对齐。
+// ============================================================================
+
+// ---- 输入：版图 ----
+LAYOUT PATH    "../layout/gauge_top.oas"
+LAYOUT PRIMARY "gauge_top"
+LAYOUT SYSTEM  OASIS
+
+// ---- 输出：结果库 + 摘要报告（解析脚本 parse_drc.py 读的就是 DRC SUMMARY REPORT）----
+DRC RESULTS DATABASE "drc/gauge_top.drc.results" ASCII        // 供 RVE/图形界面定位
+DRC SUMMARY REPORT   "drc/gauge_top.drc.summary" REPLACE ASCII
+MASK SVDB DIRECTORY  "drc/gauge_top.svdb" HIER
+
+// ---- 工艺厂主 deck ----
+// 绝对路径按你机器上的 PDK 安装位置修改；PDK 升级时只改这一行，便于 diff。
+INCLUDE "/opt/pdk/S35BCD/calibre/DRC/S35BCD_DRC_v1.8.rule"
+
+// ---- 项目增量检查（PDK deck 之外、GaugeGas 特有的放行/收紧）----
+// 电量计芯片的 metal_strap 电流密度与 seal ring 完整性由项目组自己把关
+// M1 密度窗口：任何 100x100um 窗口内 M1 覆盖率必须落在 [25%, 80%]
+M1_DENSITY_WINDOW {
+    @ "GaugeGas: M1 密度窗口检查（与 M1.DENSITY.1 同层不同口径）"
+    DENSITY M1 < 0.25 WINDOW 100 100 STEP 25 ABUT < 90
+    DENSITY M1 > 0.80 WINDOW 100 100 STEP 25 ABUT < 90
+}
+
+// seal ring 连续性：seal ring 必须完整包住 die，缺口会被划片/LVS 抓出来
+SEAL_RING_CONTINUITY {
+    @ "GaugeGas: seal ring 必须闭合（缺口 <= 0 段）"
+    SEAL_RING_NOTCH M1 SEALRING_DUMMY < 0.0
+}
+
+// 顶层电源/地 strap 的最小宽度（电迁移余量在 PEX/IR drop 阶段再复核）
+PWR_STRAP_WIDTH {
+    @ "GaugeGas: 电源地 strap 最小宽度 6um"
+    WIDTH M1_PWR_STRAP < 6.0
+}
+
+// ---- 层次/性能选项（放进 runset 便于团队共用同一套参数）----
+DRC MAXIMUM RESULTS  100000      // 超出即停止，避免一条规则刷爆磁盘
+DRC MAXIMUM VERTEX   200000
+DRC INCREMENTAL      NO          // 全量跑；增量由回归脚本用两次报告 diff 实现
+
+// ---- 报告口径 ----
+// 每个规则输出坐标（DETAILED RESULTS 段），并保留单元层次路径，便于按模块聚合
+DRC SUMMARY REPORT OPTIONS  DETAILED

@@ -1,0 +1,52 @@
+// ============================================================================
+// calibre_lvs.runset -- GaugeGas gauge_top LVS runset（SVRF，Calibre nmLVS）
+// 工艺：0.18um BCD（示例）  PDK 规则集：S35BCD_LVS_v1.8.rule
+// 本机未安装 Calibre，本文件未执行；下面是可直接交给 calibre 的 runset 模板。
+// 集合命令（在 demos/layout 目录下执行）：
+//   mkdir -p lvs
+//   calibre -lvs -hier -64 calibre_lvs.runset | tee lvs/calibre_lvs.log
+// 前置条件：版图侧 DRC 全清 + 原理图侧 netlist 由 cdl 导出且端口名与版图 pin 一致。
+// ============================================================================
+
+// ---- 版图：用 OASIS（比 GDS 小，Calibre 各版本都支持）----
+LAYOUT PATH    "../layout/gauge_top.oas"
+LAYOUT PRIMARY "gauge_top"
+LAYOUT SYSTEM  OASIS
+
+// ---- 原理图侧网表：Virtuoso 导出的 CDL，器件名必须与 PDK LVS deck 的器件识别一致 ----
+SOURCE PATH    "../layout/gauge_top.cdl"
+SOURCE PRIMARY "gauge_top"
+SOURCE SYSTEM  SPICE
+
+// ---- 输出：LVS 报告（文本）+ 结果库（RVE 里点短路/开路用）----
+LVS REPORT          "lvs/gauge_top.lvs.report" REPLACE
+LVS REPORT OPTION   ASCII
+MASK SVDB DIRECTORY "lvs/gauge_top.svdb" HIER
+
+// ---- 工艺厂主 deck ----
+INCLUDE "/opt/pdk/S35BCD/calibre/LVS/S35BCD_LVS_v1.8.rule"
+
+// ---- 电源/地网络名声明（电量计有多组电源域，不声明会被判成孤立网络）----
+// 这里只是"告诉 LVS 哪些 net 名属于 power/ground 类"，并不会把它们短接；
+// 真正的等价连接必须在原理图和版图里都连上（PEX/IR 分析同样按真实连接算）。
+LVS POWER  NAME "VDD"  "AVDD"  "DVDD"  "VBAT_SENSE"
+LVS GROUND NAME "VSS"  "AGND"  "DGND"
+
+// ---- 比较选项（团队约定，写进 runset 避免各人本机设置不一致）----
+LVS COMPARE CASE NAMES          // 大小写敏感，防止 case-insensitive 把 net 名混掉
+LVS RECOGNIZE GATES ALL         // 识别 nand/nor 等门，减少串联管误报
+LVS ISOLATE SHORTS NO           // 保留短路信息，便于一次跑出全部问题
+LVS PUSH DEVICES YES            // 子单元器件展开，便于按模块定位
+LVS CHECK PORT NAMES            // 端口名不一致直接报错（顶层 pad 最常出问题）
+
+// ---- 过滤：dummy、decap、seal ring 等不参与 LVS ----
+LVS FILTER "SEALRING*" OPEN
+LVS FILTER "DUMMY*"   OPEN
+LVS FILTER "*_DECAP"  OPEN
+// 天线二极管在 DRC 里检查，LVS 里按器件保留；若 PDK deck 已处理，可在这里 IGNORE
+// LVS FILTER "ANT*" IGNORE
+
+// ---- 结果口径 ----
+// 报告里 "CORRECT" / "INCORRECT" 是唯一判据；修正后必须重跑而不是"看一眼 diff 就算过"，
+// 因为 LVS 结果库是后续 PEX 的输入（PEX 复用 LVS 的 net/device 映射）。
+LVS ABORT ON SUPPLY ERROR NO

@@ -1,0 +1,80 @@
+# PEX 说明：从 LVS 干净版图到带寄生的后仿网表
+
+本目录没有真实版图，也没有安装 PEX 工具。本文只记录 GaugeGas 项目里 **寄生提取（parasitic
+extraction，PEX）**这一步的输入、命令、判据和坑，方便接手的人在真实服务器上照做。
+所有数值都是典型值，最终以工艺 PDK 的提取器配置（tech file / corner）为准。
+
+## 1. PEX 在流程里的位置
+
+```
+版图 (OASIS/GDS) ──DRC 清──> LVS 清 ──> PEX 提取 ──> .spef/.spice ──> 后仿 (Spectre/HSPICE)
+                                            ^
+                          LVS 结果库(svdb) + 工艺 tech file + 层映射 map + corner
+```
+
+三个常见误解：
+
+1. **PEX 不是"跑一遍就有"**：它读取的是 LVS 之后的结构化结果库，LVS 没清就没有 net/device
+   映射，提取器会把整片版图当成一个网络。
+2. **PEX 结果不能跨 corner 复用**：RCmax / RCtyp / RCmin 是三套不同的 tech 参数，Spef 里
+   带 corner 名，后仿用错 corner 会让环路稳定性结论完全反过来。
+3. **PEX 不是越细越好**：全耦合电容（CC）提取出的 Spef 体积极大，后仿会慢到跑不动；
+   一般顶层 SoC 用 reduce + 只保留关键耦合，模拟模块才开全 CC。
+
+## 2. 工具与输入文件
+
+| 工具（厂商） | 特点 | 输入 | 输出 |
+| --- | --- | --- | --- |
+| StarRC（Synopsys） | 与 LVS 结果库配合最成熟，脚本化好 | .oas + svdb + .map + tech | .spef |
+| Quantus（Cadence） | 与 Virtuoso 集成，GUI 友好 | 版图库 + LVS + qrc tech | .spef/.spice |
+| Calibre xRC（Siemens EDA） | 与 Calibre LVS 同一套规则，跑批方便 | .oas + svdb + xRC rule | .spef |
+
+GaugeGas 的模拟前端（AFE）用 StarRC，数字顶层用 Quantus，两边的层映射必须来自同一版
+PDK，否则同一个 net 的 cap 会差出 20% 以上，后仿对不上。
+
+## 3. StarRC 命令模板（真实服务器上执行，本机未跑）
+
+```bash
+# 在 demos/layout 目录下；实际项目里 gauge_top.oas 由 Virtuoso 导出
+mkdir -p pex
+star_rcx -c pex/star_rcx.cmd -log pex/gauge_top.star_rc.log
+
+# ---- pex/star_rcx.cmd 内容（示意）----
+# BLOCK: gauge_top
+#  EXTRACTION: RC
+#  COUPLE_TO_GROUND: NO
+#  NETLIST_FORMAT: SPEF
+#  MILKYWAY_DATABASE: /pdk/S35BCD/mw_lib
+#  TCAD_GRD_FILE: /pdk/S35BCD/star_rc/grd/S35BCD_Cmax.grd
+#  MAPPING_FILE: /pdk/S35BCD/star_rc/S35BCD.map
+#  LVS_DIR: lvs
+#  LVS_CELL: gauge_top
+#  NETLIST_FILE: pex/gauge_top_cmax.spef
+#  REDUCTION: YES
+#  REDUCTION_TOLERANCE: 0.05
+```
+
+真实执行时把 `gauge_top_cmax.spef` 换成 `_ctyp` / `_cmin` 再跑两遍，得到三套 corner 的
+Spef；文件名里的 corner 必须和 `TCAD_GRD_FILE` 一致，否则后仿结论不可追溯。
+
+## 4. 拿到 Spef 之后先做的四个检查
+
+| 检查项 | 怎么查 | 判据 |
+| --- | --- | --- |
+| net 数量 | Spef 里 `*D_NET` 条数与 LVS 报告的 net 数量对比 | 差 5% 以内，缺的多数是 dummy/power |
+| 总电容 | `*D_NET` 各段 cap 求和，与手算（面积×单位 cap）对比 | 同一数量级，偏差 > 2 倍说明层映射错 |
+| 关键 net | 逐条查 ADC 采样时钟、VREF、VBAT_SENSE 的 RC | 时钟 net 的 R 应接近 0，否则是走线太细 |
+| 浮空 net | Spef 里没有 driver 的 net 会在后仿报 floating | 回版图补 label / 补 tie |
+
+为方便检查，项目里通常写一个和 `parse_drc.py` 同风格的 spef 统计脚本；本项目暂未提供，
+因为本机没有可验证的 Spef 样本，**不编造**示例输出。
+
+## 5. 后仿注意事项
+
+- 后仿前把 SPEF 和原理图网表对齐：顶层 pad 名、电源域名必须完全一致，否则仿真器会静默
+  忽略寄生（比报错更危险）。
+- 先跑一次 DC/瞬态确认工作点没被寄生改变，再看 AC/噪声；AFE 的噪声结论对寄生电容敏感。
+- 电量计芯片的电流采样通路（VBAT 到 ADC）走线电阻直接进测量误差预算，PEX 后必须复核
+  满量程误差是否仍在 ±1% 以内。
+- 任何影响 LVS 的版图改动（换层、加器件、改端口）都要重跑 PEX，不要"只改了 spacing"就复用
+  旧 Spef。
