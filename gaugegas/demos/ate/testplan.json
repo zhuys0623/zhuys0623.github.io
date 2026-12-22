@@ -1,0 +1,78 @@
+{
+  "schema": "gaugegas.testplan/1.0",
+  "product": "GG-GF1",
+  "package": "12-pin DSBGA (1S)",
+  "revision": "2026.11-eng2",
+  "owner": "test-prod / lab-test",
+  "limits_ref": "limits.json",
+  "platform": {
+    "primary": "Advantest V93000 (SMT7, DPS + 模拟/数字通道)",
+    "secondary": "Teradyne J750 (存量 CP 机台)",
+    "probe_station": "TEL Precio (CP, -40~150C)",
+    "handler": "ASM/ISC 转塔式 (FT, 8 site)",
+    "sites": {"cp": 4, "ft": 8},
+    "program": {"cp": "gg_gf1_cp.tst", "ft": "gg_gf1_ft.tst"},
+    "limits_file": {"cp": "gg_gf1_cp_limits.json", "ft": "gg_gf1_ft_limits.json"},
+    "bin_table": {"cp": "gg_gf1_cp_bins.tbl", "ft": "gg_gf1_ft_bins.tbl"},
+    "vectors": ["gg_gf1_scan.stil", "gg_gf1_func.wgl"],
+    "adi": "gg_gf1_cp.adi (STIL 封装：时序 + 电平 + 流程映射)"
+  },
+  "flows": {
+    "cp": [
+      {"seq": 10, "id": "OS_1", "name": "开路/短路", "cat": "DC", "cond": "断电，PMU 100uA 拉低/拉高", "limit": "开路 >10MΩ，短路 <1Ω", "ms": 120, "bin": 8},
+      {"seq": 20, "id": "IDDQ_1", "name": "上电静态电流", "cat": "DC", "cond": "VBAT=3.7V，复位释放，25C", "limit": "I_Q <= 4.5mA @RUN 空转", "ms": 180, "bin": 5},
+      {"seq": 30, "id": "VREF_1", "name": "内部基准", "cat": "DC", "cond": "测试模式，基准缓冲输出到 TEST pad", "limit": "1.200V +/-1%", "ms": 150, "bin": 4},
+      {"seq": 40, "id": "OSC_1", "name": "LFO 频率", "cat": "AC", "cond": "分频到 GPIO，频率计 1s 闸门", "limit": "65.536kHz +/-2000ppm", "ms": 950, "bin": 7},
+      {"seq": 50, "id": "OFFSET_1", "name": "电流零点失调", "cat": "DC", "cond": "SRP/SRN 短接，PGA=16，64 次平均", "limit": "|offset| <= 12uV", "ms": 260, "bin": 2},
+      {"seq": 60, "id": "GAIN_1", "name": "电流增益", "cat": "DC", "cond": "强制 0.3A / 3.0A 两点", "limit": "|gain err| <= 4000ppm", "ms": 300, "bin": 3},
+      {"seq": 70, "id": "VBAT_1", "name": "电压通道两点", "cat": "DC", "cond": "4.200V / 3.000V", "limit": "|err| <= 4mV", "ms": 240, "bin": 4},
+      {"seq": 80, "id": "TEMP_1", "name": "温度通道", "cat": "DC", "cond": "外接 NTC，25C 恒温台", "limit": "|err| <= 1.6C", "ms": 200, "bin": 6},
+      {"seq": 90, "id": "DIG_SCAN_1", "name": "扫描链 ATPG", "cat": "FUNC", "cond": "STIL 向量，测试模式 1", "limit": "stuck-at 覆盖率 >= 95%，失败数 = 0", "ms": 420, "bin": 9},
+      {"seq": 100, "id": "I2C_1", "name": "SMBus 通信", "cat": "FUNC", "cond": "100kHz / 400kHz 读写 + PEC", "limit": "ACK 正常，PEC 通过", "ms": 160, "bin": 10},
+      {"seq": 110, "id": "NVM_1", "name": "NVM 写读 + CRC", "cat": "NVM", "cond": "写 32B 图案，回读比对", "limit": "一致且 CRC16 通过", "ms": 300, "bin": 11},
+      {"seq": 120, "id": "PROT_1", "name": "保护阈值初测", "cat": "DC", "cond": "OV/UV 缓升，只记录不判定", "limit": "记录原始码，FT 判定", "ms": 260, "bin": 1}
+    ],
+    "ft": [
+      {"seq": 10, "id": "OS_1", "name": "开短路（含打线）", "cat": "DC", "cond": "断电，PMU 逐脚", "limit": "同 CP", "ms": 150, "bin": 8},
+      {"seq": 20, "id": "TRIM_LD_1", "name": "Trim 码加载", "cat": "TRIM", "cond": "读 NVM Trim 区，加载到寄存器", "limit": "CRC 通过、加载标志置位", "ms": 160, "bin": 12},
+      {"seq": 30, "id": "OFFSET_2", "name": "电流零点（Trim 后）", "cat": "DC", "cond": "3.7V，零电流，128 次平均", "limit": "|offset| <= 8uV", "ms": 320, "bin": 2},
+      {"seq": 40, "id": "GAIN_2", "name": "电流增益（Trim 后）", "cat": "DC", "cond": "0.1A / 1.0A / 3.0A 三点最小二乘", "limit": "|gain err| <= 2500ppm，INL <= 0.15%FS", "ms": 480, "bin": 3},
+      {"seq": 50, "id": "VBAT_2", "name": "电压通道全温", "cat": "DC", "cond": "-40C / 25C / 85C 三点", "limit": "|err| <= 3mV", "ms": 900, "bin": 4},
+      {"seq": 60, "id": "TEMP_2", "name": "温度通道两点", "cat": "DC", "cond": "25C / 85C", "limit": "|err| <= 1.2C", "ms": 260, "bin": 6},
+      {"seq": 70, "id": "ISLEEP_1", "name": "SLEEP 电流", "cat": "DC", "cond": "3.7V，通信关闭，200ms 后平均", "limit": "<= 8uA", "ms": 300, "bin": 5},
+      {"seq": 80, "id": "ISHIP_1", "name": "SHIP 电流", "cat": "DC", "cond": "进入 ship mode，10 次平均", "limit": "<= 2uA", "ms": 280, "bin": 5},
+      {"seq": 90, "id": "OSC_2", "name": "LFO 频率全温", "cat": "AC", "cond": "25C / 85C，1s 闸门", "limit": "|err| <= 1600ppm", "ms": 1100, "bin": 7},
+      {"seq": 100, "id": "DIG_SCAN_2", "name": "扫描 + MBIST", "cat": "FUNC", "cond": "STIL 向量 + MBIST 全阵列", "limit": "失败数 = 0", "ms": 620, "bin": 9},
+      {"seq": 110, "id": "I2C_2", "name": "通信全速与超时", "cat": "FUNC", "cond": "400kHz + 时钟拉伸 + 总线超时", "limit": "全部用例通过", "ms": 240, "bin": 10},
+      {"seq": 120, "id": "PROT_2", "name": "OV/UV/OC 阈值判定", "cat": "DC", "cond": "缓升触发，读状态位与延时", "limit": "阈值 +/-50mV，延时 +/-20%", "ms": 420, "bin": 13},
+      {"seq": 130, "id": "NVM_2", "name": "NVM 数据完整性与锁定", "cat": "NVM", "cond": "全参数区 CRC + 写保护验证", "limit": "CRC 通过，锁定生效", "ms": 200, "bin": 11},
+      {"seq": 140, "id": "GAUGE_FUNC_1", "name": "计量功能冒烟", "cat": "FUNC", "cond": "电池模拟器 3.7V，0.5A 放电 2s，读 SOC 变化", "limit": "SOC 单调下降且 dSOC 在 +/-20% 期望内", "ms": 2200, "bin": 14}
+    ]
+  },
+  "time_budget": {
+    "cp_total_ms": 3440,
+    "ft_total_ms": 7630,
+    "note": "含 index time 与 handler 动作前的纯测试时间；实际 UPH 要把 index/接触/温控时间算进去",
+    "breakdown_cp": {"DC": 1750, "AC": 950, "FUNC": 580, "NVM": 300},
+    "breakdown_ft": {"DC": 2990, "AC": 1100, "FUNC": 3060, "NVM": 200, "TRIM": 160}
+  },
+  "cost_model": {
+    "machine_rate_usd_per_hour": 85,
+    "annual_volume_million": 30,
+    "cp_sites": 4,
+    "ft_sites": 8,
+    "handler_index_ms": 300,
+    "note": "机时单价为示例量级；测试成本 = 测试时间/3600 * 机时单价 / site 数，再乘以年出货量"
+  },
+  "correlation": {
+    "golden_units": 30,
+    "rounds_per_system": 3,
+    "criteria": {"mean_diff_ratio": 0.33, "slope_range": [0.98, 1.02], "bin_agree_min": 0.99},
+    "bench_ref": "6.5 位 DMM + 电池模拟器（见 demos/bench）"
+  },
+  "version_control": {
+    "program": "git tag = 产品_程序_rev（如 gf1_cp_v1.7.2）",
+    "limits": "JSON + 生成脚本入库，变更走 ECN",
+    "release_package": ["program", "limits.json", "bins.tbl", "checksum.sha256", "release_note.md"]
+  }
+}

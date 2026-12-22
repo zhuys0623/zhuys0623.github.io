@@ -1,0 +1,93 @@
+// ==========================================================================
+// bandgap_va.va —— 带隙基准的行为级 Verilog-A 模型（Verilog-AMS LRM 2.4 子集）
+// --------------------------------------------------------------------------
+// 本机没有 Spectre / AMS Designer，本文件不能在本机编译或仿真。
+// 它的用途是：把带隙的「一阶温度补偿 + 曲率 + Trim + PSRR + 输出噪声」
+// 写成一个可被 AMS 混仿调用的黑盒，供系统级验证（上电时序、ADC 基准建立）
+// 使用；同时展示 Verilog-A 在模拟 Lab 里的真实写法。
+//
+// 真实运行（需 Spectre，示例命令在仓库根目录执行）：
+//   spectre -format psfascii -raw ./psf_bg demos/analog/bandgap_tb.scs
+// 其中 bandgap_tb.scs 里实例化：
+//   XBG (vdd vss vref en) bandgap_va trim_code=16
+//   V0  (vdd 0) vsource dc=1.8
+//   V1  (en 0)  vsource dc=1.8
+//   V2  (vdd 0) vsource dc=0.1 ac=1      // 做 PSRR 的 .ac 时叠加小信号
+//   Cload (vref 0) capacitor c=100p
+// 分析：.op / .dc temp -40 125 5 / .ac dec 20 1 1meg / .noise v(vref) v3 ...
+// --------------------------------------------------------------------------
+// 模型结构：Vbe(CTAT) + (R2/R1)·ln(N)·VT(PTAT) - Trim·Vlsb + Vos + PSRR 项
+//   一阶项在 t0 处抵消；剩余误差是 (T/T0)·ln(T/T0) 的曲率，见下面 $display。
+//   参数值按 0.18µm 工艺的典型量级设定，不是某个真实 PDK 的测量值。
+// ==========================================================================
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module bandgap_va (vdd, vss, vref, en);
+  inout vdd, vss, vref, en;
+  electrical vdd, vss, vref, en;
+  electrical n_ref;                    // 内部理想基准节点，串 rout 到输出
+
+  // ---- 带隙核心参数 ----
+  parameter real vg0       = 1.1845;   // 有效带隙电压（含曲率修正的等效值）
+  parameter real vbe0      = 0.6300;   // T0 下单个 BJT 的 Vbe
+  parameter real t0        = 300.15;   // 一阶补偿参考温度 [K]
+  parameter real curv      = 0.6;      // 曲率系数，对应 Vbe 的 (η-α) 项
+  parameter real n_area    = 8.0;      // 双极比 N（1:N 电流密度）
+  parameter real r2r1      = 10.60;    // PTAT 电阻比 R2/R1
+  // 推导：a = r2r1·ln(N) ≈ 22.04，使 d(Vbe+PTAT)/dT 在 t0 处为 0，
+  //       此时 Vref ≈ vg0 + curv·VT(t0) ≈ 1.200V。
+
+  // ---- Trim 与运放非理想 ----
+  parameter integer trim_code = 16 from [0:31];  // 5-bit 修调码，16 为中点
+  parameter real trim_lsb  = 200u;     // 每个 LSB 的 Vref 改变量
+  parameter integer trim_mid = 16;     // 中点码（上下对称）
+  parameter real vos       = 0.0;      // 运放失调，直接以 1:1 传给 Vref
+  parameter real psrr_db   = -62.0;    // 直流电源抑制比 [dB]
+
+  // ---- 输出与噪声 ----
+  parameter real vdd_nom   = 1.8;
+  parameter real iq        = 25u;      // 工作电流
+  parameter real rout      = 150;      // 输出电阻 [Ω]
+  parameter real cload     = 100p;     // 负载电容（也决定输出极点）
+  parameter real vn_white  = 35n;      // 白噪声 35 nV/√Hz
+  parameter real vn_flick  = 1500n;    // 1Hz 处 1/f 噪声 1.5 µV/√Hz
+  parameter real en_th     = 0.4;      // EN 门限
+
+  real temp, vt, vbe, vptat, vref_ideal, psrr_lin, is_on;
+
+  analog begin
+    // ---- 物理量 ----
+    temp     = $temperature;
+    vt       = `P_K * temp / `P_Q;
+    psrr_lin = pow(10.0, psrr_db / 20.0);
+    is_on    = (V(en) > en_th) ? 1.0 : 0.0;
+
+    // CTAT：Vbe(T) 的一阶项 + 曲率项
+    vbe   = vg0 - (vg0 - vbe0) * temp / t0 - curv * vt * ln(temp / t0);
+    // PTAT：电阻比 × ln(N) × VT
+    vptat = r2r1 * ln(n_area) * vt;
+
+    // Trim 码、运放失调、电源抑制全部叠加到理想基准上
+    vref_ideal = (vbe + vptat)
+               + trim_lsb * (trim_mid - trim_code)
+               + vos
+               + psrr_lin * (V(vdd) - vdd_nom);
+
+    // ---- 输出级：理想源 + 输出电阻 + 负载电容 → 建立/负载调整率 ----
+    V(n_ref, vss) <+ is_on * vref_ideal
+                    + white_noise(vn_white, "thermal")
+                    + flicker_noise(vn_flick, 1, "flicker");
+    I(n_ref, vref) <+ V(n_ref, vref) / rout;
+    I(vref, vss)   <+ ddt(cload * V(vref, vss));
+
+    // 静态电流（掉电时降到 1µA 量级，方便验证上电时序）
+    I(vdd, vss) <+ is_on * iq + (1.0 - is_on) * 1u;
+
+    // 打印一次关键参数，确认实例化参数被正确覆盖（Spectre 的日志里可见）
+    @(initial_step)
+      $display("bandgap_va: Vref(nom)=%0.4f V, TC@T0=0, trim_code=%0d (Vlsb=%0.1f uV), IQ=%0.1f uA",
+               vg0 + curv * (`P_K * t0 / `P_Q), trim_code, trim_lsb * 1e6, iq * 1e6);
+  end
+endmodule

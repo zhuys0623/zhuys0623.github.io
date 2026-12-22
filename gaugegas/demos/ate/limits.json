@@ -1,0 +1,92 @@
+{
+  "schema": "gaugegas.limits/1.0",
+  "product": "GG-GF1",
+  "package": "12-pin DSBGA (1S)",
+  "revision": "2026.11-eng2",
+  "station": "CP (wafer probe) + FT (final test)",
+  "note": "spec = datasheet 承诺边界；test = ATE 实际判定限值；guardband = spec-test，用于吸收测量系统不确定度（k=2）与设备漂移。数值为工程示例，量产以正式 datasheet 与相关性报告为准。",
+  "bins": {
+    "1": {"name": "PASS", "desc": "全部测试项通过", "hard": true},
+    "2": {"name": "I_OFFSET", "desc": "电流通道零点失调超限", "hard": true},
+    "3": {"name": "GAIN", "desc": "电流通道增益误差超限", "hard": true},
+    "4": {"name": "VBAT", "desc": "电压通道误差超限", "hard": true},
+    "5": {"name": "ISLEEP", "desc": "休眠电流超限", "hard": true},
+    "6": {"name": "TEMP", "desc": "温度通道误差超限", "hard": true},
+    "7": {"name": "OSC", "desc": "LFO 频率偏差超限", "hard": true},
+    "8": {"name": "CONTACT", "desc": "探针接触/开短路失败，无有效测量", "hard": true},
+    "9": {"name": "SCAN", "desc": "扫描链/ATPG 数字测试失败", "hard": true},
+    "10": {"name": "COMM", "desc": "I2C/SMBus 通信失败", "hard": true},
+    "11": {"name": "NVM", "desc": "NVM 写读或 CRC 失败", "hard": true},
+    "12": {"name": "TRIM", "desc": "Trim 码加载/校验失败", "hard": true},
+    "13": {"name": "PROT", "desc": "保护阈值超窗", "hard": true},
+    "14": {"name": "GAUGE", "desc": "计量功能冒烟失败", "hard": true}
+  },
+  "tests": {
+    "I_OFFSET_UV": {
+      "param": "i_offset_uv",
+      "name": "电流通道零点失调",
+      "unit": "uV",
+      "spec": {"lsl": -15.0, "usl": 15.0},
+      "test": {"lsl": -12.0, "usl": 12.0},
+      "bin_fail": 2,
+      "cpk_min": 1.33,
+      "method": "零电流短接 SRP/SRN，PGA=16，25℃ 平均 64 次"
+    },
+    "GAIN_ERR_PPM": {
+      "param": "gain_err_ppm",
+      "name": "电流通道增益误差",
+      "unit": "ppm",
+      "spec": {"lsl": -5000.0, "usl": 5000.0},
+      "test": {"lsl": -4000.0, "usl": 4000.0},
+      "bin_fail": 3,
+      "cpk_min": 1.33,
+      "method": "施加 3.0A 与 0.3A 两点，最小二乘斜率对 1.0 的偏差"
+    },
+    "VBAT_ERR_MV": {
+      "param": "vbat_err_mv",
+      "name": "电压通道误差",
+      "unit": "mV",
+      "spec": {"lsl": -5.0, "usl": 5.0},
+      "test": {"lsl": -4.0, "usl": 4.0},
+      "bin_fail": 4,
+      "cpk_min": 1.33,
+      "method": "4.200V / 3.000V 两点，对比 ATE 精密源读数"
+    },
+    "I_SLEEP_UA": {
+      "param": "i_sleep_ua",
+      "name": "休眠电流",
+      "unit": "uA",
+      "spec": {"lsl": null, "usl": 9.0},
+      "test": {"lsl": null, "usl": 8.0},
+      "bin_fail": 5,
+      "cpk_min": 1.33,
+      "method": "VBAT=3.7V，通信关闭，进入 SLEEP 后 200ms 测平均电流"
+    },
+    "TEMP_ERR_C": {
+      "param": "temp_err_c",
+      "name": "温度通道误差",
+      "unit": "C",
+      "spec": {"lsl": -2.0, "usl": 2.0},
+      "test": {"lsl": -1.6, "usl": 1.6},
+      "bin_fail": 6,
+      "cpk_min": 1.33,
+      "method": "外接 10k NTC，25℃ 恒温，读回温度对比标准温度计"
+    },
+    "OSC_ERR_PPM": {
+      "param": "osc_err_ppm",
+      "name": "LFO 频率偏差",
+      "unit": "ppm",
+      "spec": {"lsl": -2000.0, "usl": 2000.0},
+      "test": {"lsl": -1600.0, "usl": 1600.0},
+      "bin_fail": 7,
+      "cpk_min": 1.33,
+      "method": "GPIO 输出 65.536kHz/2 分频，频率计闸门 1s"
+    }
+  },
+  "yield_gate": {
+    "cp_yield_min": 0.88,
+    "ft_yield_min": 0.95,
+    "cpk_min": 1.33,
+    "note": "任一门限不满足即触发 lot hold 与工程评审；yield 门限按产品阶段调整"
+  }
+}

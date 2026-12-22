@@ -1,0 +1,11 @@
+# gg_gf1_cp.flow —— 行 = 测试项，列 = 条件 / 限值引用 / bin / 时间预算
+# SEQ  TEST_ID      CAT    COND                          LIMIT_REF   BIN  MS
+10    OS_1         DC     PMU=100uA, all pins           OS           8   120
+20    IDDQ_1       DC     VBAT=3.7V, RUN 空转            IQ_RUN       5   180
+50    OFFSET_1     DC     SRP/SRN 短接, PGA=16, 64 次     I_OFFSET     2   260
+60    GAIN_1       DC     0.3A / 3.0A 两点                GAIN         3   300
+90    DIG_SCAN_1   FUNC   scan_chain_1, 测试模式 1        SCAN         9   420
+110   NVM_1        NVM    写 32B 图案, 回读 + CRC16       NVM         11   300
+120   PROT_1       DC     OV/UV 缓升, 只记录不判定        -            1   260
+
+# 文件分工：.tst=程序容器  .tv=测试块库  .flow=流程  .stil/.wgl=向量  .csv/.json=限值与数据
